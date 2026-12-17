@@ -13,26 +13,27 @@ interface Props {
 const { src, alt, caption, width, height } = Astro.props;
 ---
 
-<figure>
+<figure class="picture">
   <Image src={src} alt={alt} width={width} height={height} />
   <figcaption>{caption}</figcaption>
 </figure>
 
 <style is:global>
-  figure {
+  .picture {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 0.5rem;
     margin-bottom: 1rem;
 
-    img {
+    > img {
       height: auto;
       max-width: 100%;
     }
-  }
-  figure > figcaption {
-    color: var(--text-subtle);
-    text-align: center;
+
+    > figcaption {
+      color: var(--text-subtle);
+      text-align: center;
+    }
   }
 </style>

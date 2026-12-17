@@ -8,44 +8,33 @@ import { skillGroups } from "#constants/stack";
 ---
 
 <HomeSection title="About me" hideTitle transparent>
-  <div id="info_container">
+  <div id="info-container">
     <Image src={me} alt="An image of myself" height={248} />
-    <div id="info_text">
+    <div id="info-text">
       <h1>Hello!</h1>
       <h1>My name is Caio Viale and I'm a dedicated Full-Stack developer</h1>
-      <p>
-        With 6+ years of programming experience, I specialize in building
-        sophisticated web applications.
-      </p>
-
+      <p>With 6+ years of programming experience, I specialize in building sophisticated web applications.</p>
       <div id="my-links">
-        <Anchor
-          button
-          label="LinkedIn"
-          href="https://linkedin.com/in/caio-vlima"
-        />
+        <Anchor button label="LinkedIn" href="https://linkedin.com/in/caio-vlima" />
         <Anchor button label="GitHub" href="https://github.com/C-Viale" />
       </div>
     </div>
   </div>
   <div id="skill-icons">
-    {
-      skillGroups.map((group) => (
-        <div class="skill-group">
-          <h3 class="skill-group__title">{group.title}</h3>
-          <div class="skill-group__icons">
-            {group.icons.map((name) => (
-              <ProgrammingIcon name={name} hover />
-            ))}
-          </div>
+    {skillGroups.map((group) => (
+      <div class="skill-group">
+        <h3 class="skill-group-title">{group.title}</h3>
+        <div class="skill-group-icons">
+          {group.icons.map((name) => (
+            <ProgrammingIcon name={name} hover />
+          ))}
         </div>
-      ))
-    }
+      </div>
+    ))}
   </div>
-
   <p id="extra-info">
-    I am deeply engaged in researching new technologies and advance my skills to
-    deliver products that optimize user experiences and operational efficiency.
+    I am deeply engaged in researching new technologies and advance my skills to deliver products that optimize user
+    experiences and operational efficiency.
   </p>
 </HomeSection>
 
@@ -53,7 +42,8 @@ import { skillGroups } from "#constants/stack";
   #about-me {
     padding-top: 3.5rem;
   }
-  #info_container {
+
+  #info-container {
     display: flex;
     gap: 3rem;
     max-width: 906px;
@@ -74,7 +64,7 @@ import { skillGroups } from "#constants/stack";
     }
   }
 
-  #info_text {
+  #info-text {
     flex: 1;
     display: flex;
     flex-direction: column;
@@ -103,20 +93,20 @@ import { skillGroups } from "#constants/stack";
     flex-direction: column;
     align-items: center;
     gap: 0.75rem;
-  }
 
-  .skill-group__title {
-    font-size: 14px;
-    font-weight: 500;
-    text-align: center;
-    color: var(--text-subtle);
-  }
+    > .skill-group-title {
+      font-size: 14px;
+      font-weight: 500;
+      text-align: center;
+      color: var(--text-subtle);
+    }
 
-  .skill-group__icons {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 1rem;
+    > .skill-group-icons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
   }
 
   #extra-info {
@@ -126,7 +116,7 @@ import { skillGroups } from "#constants/stack";
   }
 
   @media (max-width: 767px) {
-    #info_container {
+    #info-container {
       height: unset;
       flex-direction: column;
       align-items: center;

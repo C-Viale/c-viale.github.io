@@ -15,12 +15,10 @@ const titleId = `${id}_title`;
 const contentId = `${id}_content`;
 ---
 
-<section
-  id={id}
-  class:list={["home-segment", { transparent }]}
-  aria-labelledby={titleId}
->
-  <h2 id={titleId} hidden={hideTitle}>{title}</h2>
+<section id={id} class:list={["home-segment", { transparent }]} aria-labelledby={titleId}>
+  <h2 id={titleId} hidden={hideTitle}>
+    {title}
+  </h2>
   <div id={contentId}>
     <slot />
   </div>
@@ -29,7 +27,7 @@ const contentId = `${id}_content`;
 <style is:global>
   .home-segment {
     padding: 2rem 0;
-    background-color: var(--bg-dark);
+    background-color: var(--bg-darker);
     transition: background var(--transition);
 
     > h2 {
